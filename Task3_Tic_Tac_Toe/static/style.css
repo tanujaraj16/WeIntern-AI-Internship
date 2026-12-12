@@ -1,0 +1,133 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #dbeafe, #ede9fe);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-container {
+    background: white;
+    width: 380px;
+    padding: 30px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+h1 {
+    color: #2563eb;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.player-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.symbol {
+    font-size: 30px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.computer {
+    color: #9333ea;
+}
+
+.player p {
+    color: #555;
+    margin-top: 5px;
+}
+
+.vs {
+    font-weight: bold;
+    color: #999;
+}
+
+h3 {
+    color: #333;
+    font-size: 16px;
+    margin: 20px 0;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.cell {
+    height: 90px;
+    background: #f1f5f9;
+    border: none;
+    border-radius: 10px;
+    font-size: 38px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cell:hover:not(:disabled) {
+    background: #dbeafe;
+}
+
+.cell:disabled {
+    cursor: default;
+}
+
+.cell.x {
+    color: #2563eb;
+}
+
+.cell.o {
+    color: #9333ea;
+}
+
+.restart {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.restart:hover {
+    background: #1d4ed8;
+}
+
+.footer {
+    color: #999;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+@media (max-width: 450px) {
+    .game-container {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .cell {
+        height: 75px;
+    }
+}

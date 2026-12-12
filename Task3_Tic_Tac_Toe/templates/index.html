@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <h1>⭕ Tic-Tac-Toe</h1>
+        <p class="subtitle">Play against Artificial Intelligence</p>
+
+        <div class="player-info">
+            <div class="player">
+                <span class="symbol">X</span>
+                <p>You</p>
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div class="player">
+                <span class="symbol computer">O</span>
+                <p>Computer</p>
+            </div>
+        </div>
+
+        <h3 id="status">Your turn! Choose a square.</h3>
+
+        <div class="board">
+            <button class="cell" onclick="makeMove(0)"></button>
+            <button class="cell" onclick="makeMove(1)"></button>
+            <button class="cell" onclick="makeMove(2)"></button>
+            <button class="cell" onclick="makeMove(3)"></button>
+            <button class="cell" onclick="makeMove(4)"></button>
+            <button class="cell" onclick="makeMove(5)"></button>
+            <button class="cell" onclick="makeMove(6)"></button>
+            <button class="cell" onclick="makeMove(7)"></button>
+            <button class="cell" onclick="makeMove(8)"></button>
+        </div>
+
+        <button class="restart" onclick="restartGame()">
+            Restart Game
+        </button>
+
+        <p class="footer">Powered by Python & Minimax Algorithm</p>
+
+    </div>
+
+    <script>
+        let gameOver = false;
+
+        async function makeMove(position) {
+            if (gameOver) return;
+
+            const cells = document.querySelectorAll(".cell");
+
+            if (cells[position].textContent !== "") return;
+
+            cells[position].disabled = true;
+
+            const response = await fetch("/move", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({position: position})
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                document.getElementById("status").textContent = data.error;
+                return;
+            }
+
+            updateBoard(data.board);
+
+            document.getElementById("status").textContent = data.status;
+
+            if (data.status !== "Your turn!") {
+                gameOver = true;
+                cells.forEach(cell => cell.disabled = true);
+            }
+        }
+
+        function updateBoard(board) {
+            const cells = document.querySelectorAll(".cell");
+
+            board.forEach((value, index) => {
+                cells[index].textContent = value === " " ? "" : value;
+                cells[index].classList.toggle("x", value === "X");
+                cells[index].classList.toggle("o", value === "O");
+            });
+        }
+
+        async function restartGame() {
+            const response = await fetch("/restart", {
+                method: "POST"
+            });
+
+            const data = await response.json();
+
+            gameOver = false;
+            updateBoard(data.board);
+
+            document.querySelectorAll(".cell").forEach(cell => {
+                cell.disabled = false;
+            });
+
+            document.getElementById("status").textContent = data.status;
+        }
+    </script>
+
+</body>
+</html>
